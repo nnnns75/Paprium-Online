@@ -1,0 +1,57 @@
+PAPRIUM ONLINE 1.0
+==================
+
+Paprium PC en ligne, à 2 ou 3 joueurs, sous Windows et sous Linux (Steam Deck compris).
+Un Windows et un Linux peuvent jouer ensemble dans la même partie.
+
+Ce paquet ne contient AUCUNE partie du jeu. Il vous faut votre propre copie de la ROM de
+Paprium (le fichier attendu par Paprium PC 0.1.0, paprium.bin).
+
+1. PREMIER LANCEMENT
+   - Windows : décompressez le dossier, lancez paprium-online.exe. Windows peut afficher
+     « Windows a protégé votre ordinateur » : « Informations complémentaires », puis
+     « Exécuter quand même ».
+   - Linux / Steam Deck : lancez Paprium-Online.AppImage (ou ./installer.sh pour l'ajouter
+     au menu des applications ; sur Steam Deck, ajoutez-le ensuite à Steam comme
+     « jeu non-Steam » pour le mode Jeu). Python 3 est nécessaire (déjà présent sur SteamOS).
+   - Cliquez « Importer ma ROM » et choisissez votre paprium.bin. L'appli construit le jeu
+     sur votre PC (15 à 60 secondes). C'est à faire une seule fois.
+
+2. COMPTE
+   Le même compte que le lobby de Type X Recomp. Pas encore de compte : choisissez un pseudo
+   et un mot de passe, puis « Créer un compte ». La connexion passe par un réseau privé
+   (Tailscale intégré) : rien à ouvrir sur votre box.
+
+3. SALONS (2 OU 3 JOUEURS)
+   - « Créer un salon » : choisissez le mode et le délai.
+       Coop (2 joueurs)          : le jeu normal à deux.
+       3-Player Mode (3 joueurs) : le joueur 3 sur l'EA 4-Way Play.
+       Arcade Multiplayer (2-3)  : l'Arcade Mode du Pocket, à 2 ou 3.
+     Le délai (en images) : 4 par défaut ; augmentez-le si le jeu saccade (réseau lent).
+   - Les autres joueurs rejoignent votre salon dans la liste, ou vous les invitez depuis
+     « Joueurs en ligne ». Chacun clique « Je suis prêt », puis l'hôte lance la partie.
+   - L'hôte est le joueur 1 : ses réglages et sa sauvegarde servent pour tout le monde
+     (la sauvegarde des invités n'est ni utilisée ni modifiée).
+   - Si un invité quitte, la partie continue sans lui ; si l'hôte quitte, elle s'arrête.
+   - Pendant une partie en ligne, les menus qui changeraient le jeu (Soft Reset, triches,
+     console…) sont bloqués.
+
+4. JOUER SEUL
+   « Jouer seul » lance Paprium PC normalement. Les touches et manettes se règlent dans le
+   jeu (F4), comme dans Paprium PC.
+
+5. VOS FICHIERS
+   Windows : %LOCALAPPDATA%\io.github.paprium-online
+   Linux   : ~/.local/share/io.github.paprium-online
+   (rom/ : votre ROM ; my_copy/ : le jeu construit ; paprium_pc.cfg : vos réglages ;
+   build.log : le journal de la dernière construction.)
+   « Dossier de l'appli » l'ouvre directement.
+
+6. LIGNE DE COMMANDE
+   paprium-online --build-rom CHEMIN/paprium.bin  : construit le jeu sans fenêtre.
+
+LICENCES
+   Paprium PC (Marsupial Solutions) est sous GPL-3 ; ses composants (TinyCC, Python, SDL2,
+   Nuked-OPN2/PSG, Z80, firmware…) sous leurs licences, dans le dossier licences/.
+   Paprium Online (mode en ligne, portage Linux, appli) : GPL-3.0 ou ultérieure, 2026, nnnns75.
+   Paprium est une marque de WaterMelon. Ce projet n'est ni affilié ni approuvé.

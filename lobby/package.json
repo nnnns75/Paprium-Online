@@ -1,0 +1,1 @@
+{ "name": "x2-lobby", "private": true, "type": "commonjs", "scripts": { "test": "node --test test/*.test.js" }, "dependencies": { "ws": "8.18.0" } }

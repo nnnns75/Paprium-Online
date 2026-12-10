@@ -1,0 +1,27 @@
+--- a/tccelf.c	2017-12-17 09:27:05.000000000 +0100
++++ b/tccelf.c	2026-12-06 18:11:21.230114067 +0100
+@@ -1768,6 +1768,10 @@
+ 
+     /* if dynamic section, then add corresponding program header */
+     if (dynamic) {
++        ph = &phdr[phnum - 2];      /* Paprium Online: a stack that is not executable */
++        ph->p_type = PT_GNU_STACK;
++        ph->p_flags = PF_R | PF_W;
++        ph->p_align = 16;
+         ph = &phdr[phnum - 1];
+ 
+         ph->p_type = PT_DYNAMIC;
+@@ -2164,11 +2168,11 @@
+     if (file_type == TCC_OUTPUT_OBJ)
+         phnum = 0;
+     else if (file_type == TCC_OUTPUT_DLL)
+-        phnum = 3;
++        phnum = 4;      /* Paprium Online: + PT_GNU_STACK, which glibc 2.41 wants */
+     else if (s1->static_link)
+         phnum = 2;
+     else
+-        phnum = 5;
++        phnum = 6;
+ 
+     /* allocate program segment headers */
+     phdr = tcc_mallocz(phnum * sizeof(ElfW(Phdr)));

@@ -1,0 +1,13 @@
+{
+  "rom_path": "/home/deck/Downloads/paprium-online/rom/paprium.bin",
+  "rom_sha256": "f9192ac55b915ac65765688bd4944c98d4ebe2ea994e6d312e2e6e52f7e79d09",
+  "out_dir": "/home/deck/Downloads/paprium-online/build/linux",
+  "patch_source": "/home/deck/Downloads/paprium-online/src/patches/patch_source.json",
+  "local_patch_files": [], "hints": {}, "out_root": "", "seed_logs": [],
+  "bus_low_device_end": 65536, "gpgx_source": "",
+  "fw_source": "/home/deck/Downloads/paprium-online/pocket/firmware",
+  "sdl_dir": "system", "controller_db": "",
+  "sound_cores": {"z80": "/home/deck/Downloads/Paprium_PC_0.1.0/source/sound_cores/z80", "fm": "/home/deck/Downloads/Paprium_PC_0.1.0/source/sound_cores/fm", "psg": "/home/deck/Downloads/Paprium_PC_0.1.0/source/sound_cores/psg"},
+  "pc_watch": ["033256", "0333E6", "FF5F12", "03325C", "033284"],
+  "player_tools": {}, "brain_reference": "", "firmware_zip": "", "base_commit": "", "tree_words": ""
+}
